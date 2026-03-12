@@ -1,0 +1,888 @@
+/* ============================================================
+   BATCH PYAAR ANALYTICS 2026 — style.css
+   Desi Maximalism | Tapri-core | Bollywood Poster Energy
+   ============================================================ */
+
+/* ---- CSS Variables ---- */
+:root {
+  --hot-pink:      #FF006E;
+  --neon-yellow:   #FFE400;
+  --electric-blue: #00B4FF;
+  --purple:        #9B5DE5;
+  --orange:        #FF5F1F;
+  --green:         #00F5A0;
+  --white:         #FFFFFF;
+  --dark:          #0D0D0D;
+}
+
+/* ---- Reset ---- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ---- Base ---- */
+body {
+  min-height: 100vh;
+  font-family: 'Baloo 2', cursive;
+  overflow-x: hidden;
+  background: var(--dark);
+  cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><text y='28' font-size='28'>🫶</text></svg>") 16 16, auto;
+}
+
+/* ============================================================
+   BACKGROUND LAYERS
+   ============================================================ */
+
+.bg-gradient {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #FF006E, #FFE400, #9B5DE5, #00B4FF, #FF5F1F, #00F5A0);
+  background-size: 400% 400%;
+  animation: gradientShift 6s ease infinite;
+  z-index: 0;
+  opacity: 0.92;
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0%   50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0%   50%; }
+}
+
+.noise {
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E");
+  z-index: 1;
+  pointer-events: none;
+}
+
+.sticker-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sticker-bg span {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.15;
+  animation: stickerFloat 12s infinite linear;
+}
+
+@keyframes stickerFloat {
+  0%   { transform: translateY(100vh) rotate(0deg);   opacity: 0;    }
+  10%  { opacity: 0.15; }
+  90%  { opacity: 0.15; }
+  100% { transform: translateY(-150px) rotate(360deg); opacity: 0; }
+}
+
+/* ---- Floating rising emojis (spawned by JS) ---- */
+.floaters {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.floater {
+  position: absolute;
+  bottom: -50px;
+  font-size: 1.8rem;
+  animation: rise linear infinite;
+  opacity: 0;
+}
+
+@keyframes rise {
+  0%   { transform: translateY(0)       rotate(0deg)   scale(0.8); opacity: 0;   }
+  10%  { opacity: 1; }
+  85%  { opacity: 0.9; }
+  100% { transform: translateY(-110vh) rotate(360deg) scale(1.2); opacity: 0; }
+}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+
+.container {
+  position: relative;
+  z-index: 10;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 16px 120px;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+
+.header {
+  text-align: center;
+  padding: 32px 0 12px;
+}
+
+.breaking-badge {
+  display: inline-block;
+  background: var(--dark);
+  color: var(--neon-yellow);
+  font-family: 'Bungee', cursive;
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  padding: 5px 16px;
+  border: 3px solid var(--neon-yellow);
+  border-radius: 2px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  animation: badgePulse 1.5s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+  0%, 100% { box-shadow: 0 0 10px var(--neon-yellow), 0 0 20px var(--neon-yellow); }
+  50%       { box-shadow: 0 0 25px var(--neon-yellow), 0 0 50px var(--neon-yellow); }
+}
+
+.main-title {
+  font-family: 'Bungee Shade', cursive;
+  font-size: clamp(2.8rem, 8vw, 6rem);
+  line-height: 1.05;
+  color: var(--white);
+  text-shadow:
+    4px 4px 0 var(--dark),
+    -2px -2px 0 var(--hot-pink),
+    6px 6px 0 var(--purple),
+    0 0 40px rgba(255, 0, 110, 0.8),
+    0 0 80px rgba(255, 0, 110, 0.4);
+  animation: titleBlink 2.5s step-end infinite;
+}
+
+@keyframes titleBlink {
+  0%, 90%, 100% { opacity: 1;   }
+  92%, 98%      { opacity: 0.3; }
+}
+
+.title-2026 {
+  display: block;
+  font-family: 'Luckiest Guy', cursive;
+  font-size: clamp(1.2rem, 4vw, 2.2rem);
+  color: var(--neon-yellow);
+  letter-spacing: 8px;
+  text-shadow: 3px 3px 0 var(--dark), 0 0 20px var(--neon-yellow);
+  margin-top: -8px;
+}
+
+.tagline {
+  display: inline-block;
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(1.1rem, 3vw, 1.8rem);
+  color: var(--dark);
+  background: var(--neon-yellow);
+  padding: 6px 24px;
+  margin: 16px auto 0;
+  border: 3px solid var(--dark);
+  transform: rotate(-1.5deg);
+  box-shadow: 4px 4px 0 var(--dark);
+  letter-spacing: 1px;
+}
+
+.sub-tagline {
+  font-family: 'Baloo 2', cursive;
+  font-size: 0.95rem;
+  color: var(--white);
+  margin-top: 12px;
+  opacity: 0.85;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 3px var(--dark);
+}
+
+/* ============================================================
+   LPI STRIP
+   ============================================================ */
+
+.lpi-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.lpi-badge {
+  background: var(--dark);
+  border: 3px solid var(--orange);
+  color: var(--orange);
+  font-family: 'Bungee', cursive;
+  font-size: 0.8rem;
+  padding: 6px 14px;
+  letter-spacing: 1px;
+  animation: lpiGlow 2s ease-in-out infinite;
+}
+
+@keyframes lpiGlow {
+  0%, 100% { box-shadow: 0 0 8px var(--orange); }
+  50%       { box-shadow: 0 0 24px var(--orange), 0 0 48px var(--orange); }
+}
+
+.accuracy-note {
+  font-family: 'Baloo 2', cursive;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-style: italic;
+}
+
+/* ============================================================
+   STAT CARDS
+   ============================================================ */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 28px 0;
+}
+
+.stat-card {
+  position: relative;
+  border: 4px solid var(--dark);
+  padding: 28px 22px;
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Diagonal stripe overlay */
+.stat-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.15;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 8px,
+    rgba(0, 0, 0, 0.3) 8px,
+    rgba(0, 0, 0, 0.3) 16px
+  );
+}
+
+.stat-card:hover {
+  transform: perspective(800px) rotateY(-4deg) scale(1.04);
+  box-shadow: 12px 12px 0 var(--dark), 0 0 40px rgba(255, 255, 255, 0.3);
+}
+
+.card-booked {
+  background: linear-gradient(135deg, var(--hot-pink), var(--purple));
+  box-shadow: 6px 6px 0 var(--dark), 0 0 30px rgba(255, 0, 110, 0.5);
+}
+
+.card-single {
+  background: linear-gradient(135deg, var(--electric-blue), var(--green));
+  box-shadow: 6px 6px 0 var(--dark), 0 0 30px rgba(0, 180, 255, 0.5);
+}
+
+.card-emoji {
+  display: block;
+  font-size: 3rem;
+  margin-bottom: 8px;
+  animation: emojiWiggle 1.5s ease-in-out infinite;
+}
+
+@keyframes emojiWiggle {
+  0%, 100% { transform: rotate(-8deg); }
+  50%       { transform: rotate(8deg);  }
+}
+
+.card-percent {
+  display: block;
+  font-family: 'Luckiest Guy', cursive;
+  font-size: clamp(3.5rem, 10vw, 5.5rem);
+  color: var(--white);
+  line-height: 1;
+  text-shadow: 4px 4px 0 var(--dark), 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.card-label {
+  display: block;
+  font-family: 'Bungee', cursive;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  color: var(--neon-yellow);
+  text-shadow: 2px 2px 0 var(--dark);
+  letter-spacing: 2px;
+  margin: 6px 0 10px;
+}
+
+.card-desc {
+  font-family: 'Baloo 2', cursive;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.card-corner-star {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  font-size: 2.5rem;
+  animation: spinStar 4s linear infinite;
+}
+
+@keyframes spinStar {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   PROGRESS BARS
+   ============================================================ */
+
+.progress-section {
+  position: relative;
+  background: var(--dark);
+  border: 4px solid var(--neon-yellow);
+  padding: 24px;
+  margin: 24px 0;
+  box-shadow: 6px 6px 0 var(--neon-yellow);
+}
+
+.progress-section::before {
+  content: 'LIVE DATA FEED';
+  position: absolute;
+  top: -14px;
+  left: 16px;
+  background: var(--hot-pink);
+  color: var(--white);
+  font-family: 'Bungee', cursive;
+  font-size: 0.7rem;
+  padding: 2px 10px;
+  letter-spacing: 2px;
+  border: 2px solid var(--dark);
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.1rem;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+
+.progress-label span:last-child {
+  color: var(--hot-pink);
+}
+
+.progress-single-track {
+  margin-top: 14px;
+}
+
+.progress-single-track span:last-child {
+  color: var(--electric-blue);
+}
+
+.progress-track {
+  width: 100%;
+  height: 42px;
+  background: #1a1a1a;
+  border: 3px solid #333;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--hot-pink), var(--purple), var(--hot-pink));
+  background-size: 200% 100%;
+  border-radius: 2px;
+  transition: width 2.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: progressShimmer 2s linear infinite;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10px;
+}
+
+@keyframes progressShimmer {
+  0%   { background-position:  200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.progress-fill::after {
+  content: '💞';
+  font-size: 1.3rem;
+  animation: heartBeat 0.8s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1);   }
+  50%       { transform: scale(1.3); }
+}
+
+.progress-fill-single {
+  background: linear-gradient(90deg, var(--electric-blue), var(--green), var(--electric-blue));
+  background-size: 200% 100%;
+}
+
+.progress-fill-single::after {
+  content: '😎';
+}
+
+/* ============================================================
+   CHARTS
+   ============================================================ */
+
+.chart-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 24px 0;
+}
+
+.chart-box {
+  background: rgba(0, 0, 0, 0.75);
+  border: 3px solid;
+  padding: 20px;
+  text-align: center;
+  backdrop-filter: blur(4px);
+}
+
+.chart-box-pink {
+  border-color: var(--hot-pink);
+  box-shadow: 4px 4px 0 var(--hot-pink);
+}
+
+.chart-box-blue {
+  border-color: var(--electric-blue);
+  box-shadow: 4px 4px 0 var(--electric-blue);
+}
+
+.chart-title {
+  font-family: 'Bungee', cursive;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  color: var(--neon-yellow);
+  margin-bottom: 14px;
+}
+
+/* Donut */
+.donut-wrap {
+  position: relative;
+  display: inline-block;
+  width: 140px;
+  height: 140px;
+}
+
+.donut-wrap svg {
+  transform: rotate(-90deg);
+}
+
+/* SVG circle transitions — applied via CSS so the stylesheet owns them */
+#donutSingle {
+  transition: stroke-dashoffset 2.5s cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+
+#donutBooked {
+  transition: stroke-dashoffset 2.5s cubic-bezier(0.34, 1.2, 0.64, 1) 0.3s;
+}
+
+.donut-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.donut-label span:first-child {
+  font-family: 'Luckiest Guy', cursive;
+  font-size: 1.8rem;
+  color: var(--white);
+  line-height: 1;
+}
+
+.donut-label span:last-child {
+  font-family: 'Baloo 2', cursive;
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 700;
+}
+
+.donut-legend {
+  margin-top: 10px;
+  font-family: 'Baloo 2', cursive;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 700;
+}
+
+/* Bar chart */
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 16px;
+  height: 120px;
+}
+
+.bar-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.bar {
+  width: 50px;
+  height: 0;
+  border-radius: 4px 4px 0 0;
+  transition: height 2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: barGlow 2s ease-in-out infinite;
+}
+
+.bar-pink {
+  background: linear-gradient(180deg, var(--hot-pink), var(--purple));
+}
+
+.bar-blue {
+  background: linear-gradient(180deg, var(--electric-blue), var(--green));
+}
+
+@keyframes barGlow {
+  0%, 100% { filter: brightness(1);   }
+  50%       { filter: brightness(1.3); }
+}
+
+.bar-val {
+  font-family: 'Bungee', cursive;
+  font-size: 0.7rem;
+  color: var(--white);
+}
+
+.bar-lbl {
+  font-family: 'Baloo 2', cursive;
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 700;
+  text-align: center;
+  max-width: 60px;
+}
+
+/* ============================================================
+   FUN STATS
+   ============================================================ */
+
+.fun-stats {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+  justify-content: center;
+}
+
+.fun-stat {
+  background: rgba(0, 0, 0, 0.7);
+  border: 3px solid var(--orange);
+  padding: 12px 18px;
+  text-align: center;
+  flex: 1 1 140px;
+  max-width: 200px;
+  backdrop-filter: blur(4px);
+  transition: transform 0.2s;
+}
+
+.fun-stat:hover {
+  transform: translateY(-4px) rotate(1deg);
+}
+
+.fun-stat:nth-child(2) { border-color: var(--purple); }
+.fun-stat:nth-child(3) { border-color: var(--green);  }
+.fun-stat:nth-child(4) { border-color: var(--hot-pink); }
+
+.fun-stat-icon {
+  display: block;
+  font-size: 1.8rem;
+}
+
+.fun-stat-val {
+  display: block;
+  font-family: 'Luckiest Guy', cursive;
+  font-size: 1.5rem;
+  color: var(--neon-yellow);
+  text-shadow: 2px 2px 0 var(--dark);
+}
+
+.fun-stat-lbl {
+  display: block;
+  font-family: 'Baloo 2', cursive;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+/* ============================================================
+   CTA BUTTON
+   ============================================================ */
+
+.cta-wrap {
+  text-align: center;
+  margin: 28px 0;
+}
+
+.cta-btn {
+  font-family: 'Bungee', cursive;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  letter-spacing: 2px;
+  color: var(--dark);
+  background: var(--neon-yellow);
+  border: 4px solid var(--dark);
+  padding: 18px 40px;
+  cursor: pointer;
+  box-shadow: 6px 6px 0 var(--dark);
+  display: inline-block;
+  text-transform: uppercase;
+  animation: btnWobble 3s ease-in-out infinite;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+@keyframes btnWobble {
+  0%, 100% { transform: rotate(-1deg) scale(1);    }
+  50%       { transform: rotate(1deg)  scale(1.02); }
+}
+
+.cta-btn:hover {
+  transform: translate(-3px, -3px) rotate(-1deg) scale(1.05);
+  box-shadow: 10px 10px 0 var(--dark), 0 0 30px var(--neon-yellow);
+  animation-play-state: paused;
+}
+
+.cta-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--dark);
+}
+
+.btn-arrow {
+  display: block;
+  font-size: 0.75rem;
+  font-family: 'Baloo 2', cursive;
+  font-weight: 900;
+  color: rgba(0, 0, 0, 0.5);
+  margin-top: 4px;
+  letter-spacing: 0;
+}
+
+/* ============================================================
+   DISCLAIMER
+   ============================================================ */
+
+.disclaimer {
+  background: rgba(0, 0, 0, 0.7);
+  border: 3px dashed rgba(255, 255, 255, 0.3);
+  padding: 16px 20px;
+  margin: 20px 0;
+  font-family: 'Baloo 2', cursive;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.65);
+  font-weight: 600;
+  line-height: 1.8;
+  text-align: center;
+  backdrop-filter: blur(4px);
+}
+
+.disclaimer strong {
+  color: var(--hot-pink);
+  font-family: 'Bungee', cursive;
+  font-size: 0.85rem;
+}
+
+/* ============================================================
+   SCROLLING TICKER
+   ============================================================ */
+
+.ticker-wrap {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--dark);
+  border-top: 4px solid var(--hot-pink);
+  z-index: 100;
+  overflow: hidden;
+  height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.ticker-label {
+  background: var(--hot-pink);
+  color: var(--white);
+  font-family: 'Bungee', cursive;
+  font-size: 0.8rem;
+  padding: 0 14px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+  letter-spacing: 2px;
+  z-index: 2;
+  animation: tickerLabelBlink 1s step-end infinite;
+}
+
+@keyframes tickerLabelBlink {
+  0%, 100% { background: var(--hot-pink); color: var(--white);  }
+  50%       { background: var(--neon-yellow); color: var(--dark); }
+}
+
+.ticker-inner {
+  display: flex;
+  white-space: nowrap;
+  animation: tickerScroll 40s linear infinite;
+}
+
+.ticker-inner:hover {
+  animation-play-state: paused;
+}
+
+@keyframes tickerScroll {
+  0%   { transform: translateX(0);    }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-text {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1rem;
+  color: var(--white);
+  padding: 0 20px;
+  line-height: 44px;
+}
+
+.ticker-sep {
+  color: var(--neon-yellow);
+  padding: 0 8px;
+  line-height: 44px;
+}
+
+/* ============================================================
+   ALERT MODAL
+   ============================================================ */
+
+.alert-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+
+.alert-overlay.show {
+  display: flex;
+  animation: alertFadeIn 0.2s ease;
+}
+
+@keyframes alertFadeIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to   { opacity: 1; transform: scale(1);   }
+}
+
+.alert-box {
+  background: var(--dark);
+  border: 5px solid var(--hot-pink);
+  padding: 36px 40px;
+  max-width: 480px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 10px 10px 0 var(--hot-pink), 0 0 60px rgba(255, 0, 110, 0.5);
+  animation: alertShake 0.4s ease;
+}
+
+@keyframes alertShake {
+  0%, 100% { transform: translateX(0);               }
+  25%       { transform: translateX(-8px) rotate(-1deg); }
+  75%       { transform: translateX(8px)  rotate(1deg);  }
+}
+
+.alert-icon {
+  display: block;
+  font-size: 3.5rem;
+  margin-bottom: 12px;
+  animation: alertIconSpin 1s ease-in-out infinite;
+}
+
+@keyframes alertIconSpin {
+  0%, 100% { transform: scale(1)   rotate(0deg);  }
+  50%       { transform: scale(1.3) rotate(15deg); }
+}
+
+.alert-title {
+  font-family: 'Bungee Shade', cursive;
+  font-size: 1.6rem;
+  color: var(--hot-pink);
+  text-shadow: 3px 3px 0 var(--purple);
+  margin-bottom: 12px;
+}
+
+.alert-body {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1rem;
+  color: var(--white);
+  line-height: 1.7;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.alert-body em {
+  color: var(--neon-yellow);
+  font-style: normal;
+}
+
+.alert-close {
+  font-family: 'Bungee', cursive;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  background: var(--hot-pink);
+  color: var(--white);
+  border: 3px solid var(--white);
+  padding: 10px 28px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--white);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.alert-close:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--white);
+}
+
+.alert-close:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--white);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 600px) {
+  .stats-grid   { grid-template-columns: 1fr; }
+  .chart-section { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .fun-stats  { gap: 8px; }
+  .fun-stat   { flex: 1 1 120px; padding: 10px 12px; }
+  .cta-btn    { padding: 14px 24px; }
+  .alert-box  { padding: 24px 20px; }
+}

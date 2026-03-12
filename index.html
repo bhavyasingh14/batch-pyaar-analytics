@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Batch Pyaar Analytics 2026 🔥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Shade&family=Fredoka+One&family=Luckiest+Guy&family=Baloo+2:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background layers -->
+  <div class="bg-gradient"></div>
+  <div class="noise"></div>
+
+  <!-- Floating background stickers (JS populated) -->
+  <div class="sticker-bg" id="stickerBg"></div>
+
+  <!-- Floating rising emojis (JS populated) -->
+  <div class="floaters" id="floaters"></div>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="breaking-badge">⚡ BREAKING DATA ⚡</div>
+      <h1 class="main-title">Batch Pyaar<br>Analytics</h1>
+      <span class="title-2026">— 2 0 2 6 —</span>
+      <div class="tagline">✨ Dilwale Data Le Jayenge ✨</div>
+      <p class="sub-tagline">Emotionally available. Academically unavailable. Statistically verified. 📊</p>
+    </header>
+
+    <!-- Love Penetration Index strip -->
+    <div class="lpi-strip">
+      <div class="lpi-badge">🌶️ LOVE PENETRATION INDEX: MEDIUM SPICY</div>
+      <span class="accuracy-note">± gossip margin | n = entire batch | p-value = feelings</span>
+    </div>
+
+    <!-- Main Stat Cards -->
+    <div class="stats-grid">
+      <div class="stat-card card-booked">
+        <span class="card-corner-star">⭐</span>
+        <span class="card-emoji">💘</span>
+        <span class="card-percent">36.36%</span>
+        <span class="card-label">SCENE ON HAI</span>
+        <div class="card-desc">
+          Emotionally Booked.<br>
+          Romantically Occupied.<br>
+          Shared Location: ON.
+        </div>
+      </div>
+      <div class="stat-card card-single">
+        <span class="card-corner-star">💫</span>
+        <span class="card-emoji">😎</span>
+        <span class="card-percent">63.64%</span>
+        <span class="card-label">SINGLE &amp; STRATEGIC</span>
+        <div class="card-desc">
+          Unbothered. Moisturised.<br>
+          Focus mode: Semester End.<br>
+          Available Q3 maybe.
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress Bars -->
+    <div class="progress-section">
+      <div class="progress-label">
+        <span>💞 Pyaar Penetration Rate</span>
+        <span>36.36%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill1"></div>
+      </div>
+
+      <div class="progress-label progress-single-track">
+        <span>😎 Solo Girlboss / Guyflop Index</span>
+        <span>63.64%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill progress-fill-single" id="progressFill2"></div>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="chart-section">
+
+      <!-- Donut Chart -->
+      <div class="chart-box chart-box-pink">
+        <div class="chart-title">📉 PYAAR DONUT CHART</div>
+        <div class="donut-wrap">
+          <svg width="140" height="140" viewBox="0 0 140 140">
+            <circle cx="70" cy="70" r="54" fill="none" stroke="#1a1a1a" stroke-width="22"/>
+            <circle cx="70" cy="70" r="54" fill="none" stroke="#9B5DE5" stroke-width="22"
+              stroke-dasharray="339.3" stroke-dashoffset="339.3"
+              id="donutSingle"/>
+            <circle cx="70" cy="70" r="54" fill="none" stroke="#FF006E" stroke-width="22"
+              stroke-dasharray="123.4 339.3" stroke-dashoffset="339.3"
+              id="donutBooked"/>
+          </svg>
+          <div class="donut-label">
+            <span>36%</span>
+            <span>BOOKED</span>
+          </div>
+        </div>
+        <div class="donut-legend">
+          <span style="color:#FF006E">■</span> Scene On Hai &nbsp;
+          <span style="color:#9B5DE5">■</span> Chilling Solo
+        </div>
+      </div>
+
+      <!-- Bar Chart -->
+      <div class="chart-box chart-box-blue">
+        <div class="chart-title">📊 EMOTIONAL STATUS BAR</div>
+        <div class="bar-chart">
+          <div class="bar-wrap">
+            <div class="bar bar-pink" id="barBooked"></div>
+            <span class="bar-val" style="color:#FF006E">36.36%</span>
+            <span class="bar-lbl">Scene On Hai 💘</span>
+          </div>
+          <div class="bar-wrap">
+            <div class="bar bar-blue" id="barSingle"></div>
+            <span class="bar-val" style="color:#00B4FF">63.64%</span>
+            <span class="bar-lbl">Single &amp; Strategic 😎</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Fun Stats Strip -->
+    <div class="fun-stats">
+      <div class="fun-stat">
+        <span class="fun-stat-icon">🫖</span>
+        <span class="fun-stat-val">∞</span>
+        <span class="fun-stat-lbl">Tapri Dates<br>Conducted</span>
+      </div>
+      <div class="fun-stat">
+        <span class="fun-stat-icon">📱</span>
+        <span class="fun-stat-val">2.3x</span>
+        <span class="fun-stat-lbl">Screen Time<br>when in Love</span>
+      </div>
+      <div class="fun-stat">
+        <span class="fun-stat-icon">😭</span>
+        <span class="fun-stat-val">69%</span>
+        <span class="fun-stat-lbl">Seen each other's<br>Reels at 2am</span>
+      </div>
+      <div class="fun-stat">
+        <span class="fun-stat-icon">📚</span>
+        <span class="fun-stat-val">0.2x</span>
+        <span class="fun-stat-lbl">Study Productivity<br>when crushing</span>
+      </div>
+    </div>
+
+    <!-- CTA Button -->
+    <div class="cta-wrap">
+      <button class="cta-btn" id="ctaBtn">
+        🚨 DETECT MY FEELINGS 🚨
+        <span class="btn-arrow">→ CLICK IF YOU DARE →</span>
+      </button>
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="disclaimer">
+      <strong>⚠️ DISCLAIMER:</strong> Data collected via highly scientific methods including corridor gossip,
+      Instagram story views, 3am text patterns, and proximity analysis in the canteen.<br>
+      <strong>Research Ethics:</strong> Partially.
+      <strong>Sample Size:</strong> Entire batch, no exceptions.
+      <strong>Confidence Interval:</strong> Very Confident.
+      <strong>IRB Approval:</strong> Bhai please.
+    </div>
+
+  </div>
+  <!-- ===================== END MAIN CONTENT ===================== -->
+
+  <!-- Scrolling Ticker -->
+  <div class="ticker-wrap">
+    <div class="ticker-label">📡 BREAKING</div>
+    <div class="ticker-inner" id="tickerInner">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+
+  <!-- Alert Modal -->
+  <div class="alert-overlay" id="alertOverlay">
+    <div class="alert-box" id="alertBox">
+      <span class="alert-icon" id="alertIcon">🚨</span>
+      <div class="alert-title" id="alertTitle">STATISTICALLY SIGNIFICANT<br>FEELINGS DETECTED!</div>
+      <div class="alert-body" id="alertBody"></div>
+      <button class="alert-close" id="alertClose">NOTED. DEPLOYING FEELINGS.</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
